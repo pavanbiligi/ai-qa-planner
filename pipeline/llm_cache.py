@@ -1,46 +1,34 @@
 import hashlib
 import json
-import os
-from pathlib import Path
-from dotenv import load_dotenv
+from typing import Optional, Type
+
 from openai import InternalServerError, OpenAI, RateLimitError
+from pydantic import BaseModel
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-CACHE_DIR = BASE_DIR / "cache"
-load_dotenv(BASE_DIR / ".env")
+from pipeline.config import API_KEY, BASE_URL, CACHE_DIR, FALLBACK_MODELS
+from pipeline.storage import atomic_write_json, read_json
 
-client = OpenAI(
-    api_key=os.getenv("API_KEY"),
-    base_url=os.getenv("BASE_URL"),
-    timeout=30.0,  # Never let a hung server freeze the UI forever
-)
-
-PRIMARY_MODEL = os.getenv("MODEL_NAME") or "gemini-3.5-flash-lite"
-
-# Build deduplicated fallback list: .env model first, then other free-tier models
-FALLBACK_MODELS = list(dict.fromkeys([
-    PRIMARY_MODEL,
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.8-flash",
-]))
+client = OpenAI(api_key=API_KEY, base_url=BASE_URL, timeout=30.0)
 
 
 def make_hash(system_prompt: str, user_payload: str) -> str:
-    """Fingerprint only prompts + inputs so cache hits stay valid across fallbacks."""
     raw = f"{system_prompt}||{user_payload}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
-def call_llm_deterministic(system_prompt: str, user_payload: str, use_cache: bool = True) -> dict:
-    """Calls the LLM with temperature=0 and immediately switches models on 429/500/503."""
+def call_llm_deterministic(
+        system_prompt: str,
+        user_payload: str,
+        use_cache: bool = True,
+        schema: Optional[Type[BaseModel]] = None,
+) -> dict:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cache_key = make_hash(system_prompt, user_payload)
-    cache_file = CACHE_DIR / f"{cache_key}.json"
+    cache_file = CACHE_DIR / f"{make_hash(system_prompt, user_payload)}.json"
 
     if use_cache and cache_file.exists():
-        print(f"  [CACHE HIT] Returning exact saved output ({cache_file.name})")
-        return json.loads(cache_file.read_text(encoding="utf-8"))
+        print(f"  [CACHE HIT] Returning saved output ({cache_file.name})")
+        data = read_json(cache_file, {})
+        return schema.model_validate(data).model_dump() if schema else data
 
     last_error = None
     for idx, model_name in enumerate(FALLBACK_MODELS):
@@ -55,17 +43,17 @@ def call_llm_deterministic(system_prompt: str, user_payload: str, use_cache: boo
                     {"role": "user", "content": user_payload},
                 ],
             )
-            data = json.loads(response.choices[0].message.content)
+            raw_data = json.loads(response.choices[0].message.content)
+            validated = schema.model_validate(raw_data).model_dump() if schema else raw_data
             if use_cache:
-                cache_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+                atomic_write_json(cache_file, validated)
             print(f"  [OK] Responded via {model_name}")
-            return data
+            return validated
         except (RateLimitError, InternalServerError) as err:
             last_error = err
             status = getattr(err, "status_code", "error")
             if idx < len(FALLBACK_MODELS) - 1:
-                next_model = FALLBACK_MODELS[idx + 1]
-                print(f"  [FALLBACK] {model_name} hit {status} → switching immediately to {next_model}")
+                print(f"  [FALLBACK] {model_name} hit {status} → switching to {FALLBACK_MODELS[idx + 1]}")
             else:
                 print(f"  [FAILED] {model_name} hit {status} — no fallback models left.")
 
