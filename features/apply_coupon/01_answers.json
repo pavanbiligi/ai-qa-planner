@@ -1,0 +1,50 @@
+{
+  "Q1": {
+    "type": "new_doubt",
+    "category": "Business Rule",
+    "question": "Can multiple coupons be applied to a single order (coupon stacking), or is there a limit of one coupon per order?",
+    "answer": "one coupon per order"
+  },
+  "Q2": {
+    "type": "new_doubt",
+    "category": "Validation",
+    "question": "Are coupon codes case-sensitive, and should leading or trailing whitespaces be automatically trimmed?",
+    "answer": "its case senstive"
+  },
+  "Q3": {
+    "type": "new_doubt",
+    "category": "Negative/Error",
+    "question": "What are the exact error messages for distinct failure states (e.g., code does not exist, expired code, minimum order value not met, usage limit reached)?",
+    "answer": "expired code"
+  },
+  "Q4": {
+    "type": "new_doubt",
+    "category": "UI/State",
+    "question": "Can a user remove or replace an already applied coupon before finalizing the order?",
+    "answer": "yes"
+  },
+  "Q5": {
+    "type": "new_doubt",
+    "category": "Business Rule",
+    "question": "Does the coupon discount apply to item subtotal only, or can it also apply to taxes and shipping fees?",
+    "answer": "item subtotal"
+  },
+  "Q6": {
+    "type": "new_doubt",
+    "category": "UI/State",
+    "question": "What happens if the cart items or quantities change after a coupon has already been applied?",
+    "answer": "coupon code must remoe if they add on applied product"
+  },
+  "Q7": {
+    "type": "new_doubt",
+    "category": "Validation",
+    "question": "What is the expected behavior if a user clicks 'Apply' with an empty coupon input field?",
+    "answer": "it will throw error please enter valid coupin code"
+  },
+  "Q8": {
+    "type": "new_doubt",
+    "category": "Security",
+    "question": "Is rate limiting implemented on the 'Apply' action to prevent brute-force coupon enumeration?",
+    "answer": "no"
+  }
+}

@@ -1,0 +1,33 @@
+﻿id,scenario_id,category,priority,traceability,title,preconditions,test_data,steps,expected_result
+TC-001,SC-01,Positive,High,REQ-1 / REQ-2 / Q5,Verify clicking 'Remove' immediately removes the applied coupon without a confirmation prompt,User is on the Checkout page with an active cart containing at least one item and coupon code 'SAVE10' successfully applied.,Cart items: 1x Item A ($50.00); Coupon: 'SAVE10' (10% off subtotal),"1. Navigate to the Checkout page where 'SAVE10' is displayed as applied.
+2. Locate the 'Remove' button next to the applied coupon.
+3. Click the 'Remove' button.",The coupon is removed immediately without displaying any confirmation modal or alert dialog. The coupon entry row disappears from the order summary.
+TC-002,SC-02,Positive,High,REQ-3 / Q2,Verify order subtotal and total return to original price immediately upon coupon removal,"User has items in cart with subtotal $100.00, shipping $10.00, and coupon 'SAVE20' ($20 off subtotal) applied, resulting in subtotal discount -$20.00 and order total $90.00.","Subtotal: $100.00, Shipping: $10.00, Coupon: 'SAVE20' ($20.00 discount)","1. View the Checkout order summary showing Discount: -$20.00 and Order Total: $90.00.
+2. Click the 'Remove' button next to 'SAVE20'.
+3. Observe the order breakdown section.","The discount line item of -$20.00 is removed. Subtotal remains $100.00, and the final order total updates back to the original price of $110.00 ($100.00 subtotal + $10.00 shipping)."
+TC-003,SC-03,State-Transition,Medium,Q6,Verify checkout displays 'no coupon applied' and the coupon input field resets to empty and editable after removal,User is on Checkout page with coupon 'DISCOUNT15' applied.,Coupon: 'DISCOUNT15',"1. Verify the applied coupon status shows 'DISCOUNT15' with 'Remove' button.
+2. Click 'Remove'.
+3. Inspect the coupon section in the checkout UI.","The UI displays the text 'no coupon applied'. The coupon input text box is visible, empty, and enabled for new input, with an active 'Apply' button."
+TC-004,SC-04,State-Transition,Medium,Q1 / Q3,Verify user can replace an existing coupon by applying a new valid coupon code before checkout,User is on Checkout page with 'COUPON10' (10% off) already applied. Limit of one coupon per order is enforced.,"Initial coupon: 'COUPON10', Replacement coupon: 'COUPON20' (20% off), Subtotal: $100.00","1. Remove 'COUPON10' by clicking 'Remove' or enter 'COUPON20' into the coupon input field.
+2. Apply the new coupon code 'COUPON20'.
+3. Verify the applied coupons in the order summary.","Only 'COUPON20' is applied with a $20.00 discount. 'COUPON10' is no longer applied, maintaining the strict rule of one coupon per order."
+TC-005,SC-05,State-Transition,High,Q8,Verify removing a single-use coupon releases its reservation so it can be re-applied to the order,User has an account with an active single-use coupon 'SINGLE10'.,Coupon code: 'SINGLE10' (Single-use coupon),"1. Apply 'SINGLE10' on the Checkout page and verify discount applies.
+2. Click 'Remove' next to 'SINGLE10'.
+3. Re-enter 'SINGLE10' into the coupon input field.
+4. Click 'Apply'.","The single-use coupon reservation is released upon removal, allowing 'SINGLE10' to be re-applied successfully with its discount reflected in the subtotal."
+TC-006,SC-06,Integration,Medium,Q4,Verify the applied coupon is automatically removed when adding an applicable product to the cart,User has applied coupon 'PROMO5' to Cart containing Item A.,"Item A ($30.00), Item B ($20.00, applicable product), Coupon: 'PROMO5'","1. Confirm 'PROMO5' is applied on the checkout/cart summary.
+2. Navigate to product catalog and add applicable Product B to cart.
+3. Return to Checkout.","'PROMO5' is automatically removed from the order. Checkout UI states 'no coupon applied', and total reflects the un-discounted sum of Item A and Item B."
+TC-007,SC-07,Negative,High,Q7,"Verify that on HTTP 500 remove coupon failure, a generic error message is displayed and the coupon discount remains applied",User has coupon 'DISCOUNT10' applied on Checkout. Network proxy configured to intercept the remove coupon API endpoint and return HTTP 500 Internal Server Error.,"Coupon: 'DISCOUNT10', API Response: 500 Internal Server Error","1. Click 'Remove' next to 'DISCOUNT10'.
+2. Observe checkout UI and order summary totals.","A generic error message is displayed to the user. 'DISCOUNT10' remains applied in the UI, and the order subtotal and total discount remain unaltered."
+TC-008,SC-08,Security,High,Q9,Verify repeated rapid clicks on 'Remove' are prevented/debounced to avoid concurrent duplicate requests,User is on Checkout with coupon 'SAVE15' applied. Network inspection tool open to monitor outgoing requests.,Coupon: 'SAVE15',"1. Rapidly click the 'Remove' button multiple times in succession (double/triple-click).
+2. Inspect outgoing network requests in the developer tools.","The 'Remove' button is disabled on the first click or debounced. Only one single HTTP request to remove the coupon is sent, preventing duplicate concurrent calls."
+TC-009,SC-09,Security,High,Q9,Verify triggering 'Remove' concurrently with 'Place Order' is blocked to prevent race conditions in order total,"User is on final checkout step with coupon 'OFFER20' applied, ready to place order.",Coupon: 'OFFER20',"1. Click the 'Place Order' button.
+2. Immediately attempt to click the 'Remove' coupon button while order processing is initiated.","'Place Order' initiation disables all conflicting actions including 'Remove'. The 'Remove' button is not clickable, blocking race conditions and ensuring the order settles at the confirmed amount."
+TC-010,SC-10,E2E,High,REQ-2 / REQ-3,Verify end-to-end checkout completes successfully at the original subtotal after applying and removing a coupon,"User is logged in, items added to cart (subtotal: $100.00, shipping: $5.00, tax: $0.00).",Coupon: 'TEST10' ($10 off subtotal); Payment details: Valid credit card,"1. Proceed to Checkout.
+2. Apply coupon 'TEST10' and verify subtotal discount reflects -$10.00 (Total: $95.00).
+3. Click 'Remove' next to 'TEST10'.
+4. Verify total updates back to $105.00 and coupon input is empty.
+5. Fill in required shipping and payment details.
+6. Click 'Place Order'.
+7. Verify Order Confirmation page and invoice.",Order is placed successfully. Order Confirmation displays final charged total as $105.00 ($100.00 subtotal + $5.00 shipping) with no coupon discount applied.

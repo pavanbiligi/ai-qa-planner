@@ -1,0 +1,56 @@
+{
+  "Q1": {
+    "type": "memory_check",
+    "category": "UI/State",
+    "question": "Previously confirmed: user can remove or replace an already applied coupon before finalizing the order. Does this still apply here, or did it change?",
+    "answer": "Remains Same"
+  },
+  "Q2": {
+    "type": "memory_check",
+    "category": "Business Rule",
+    "question": "Previously confirmed: coupon discount applies to item subtotal only. Does this still apply here, or did it change?",
+    "answer": "yes it applies to Subtotal"
+  },
+  "Q3": {
+    "type": "memory_check",
+    "category": "Business Rule",
+    "question": "Previously confirmed: one coupon per order. Does this still apply here, or did it change?",
+    "answer": "remains Same"
+  },
+  "Q4": {
+    "type": "memory_check",
+    "category": "UI/State",
+    "question": "Previously confirmed: coupon code must remove if they add on applied product. Does this still apply here, or did it change?",
+    "answer": "yes remaisn same"
+  },
+  "Q5": {
+    "type": "new_doubt",
+    "category": "UI/State",
+    "question": "Is there a confirmation prompt (modal/dialog) upon clicking 'Remove', or is the coupon removed immediately?",
+    "answer": "no not requried"
+  },
+  "Q6": {
+    "type": "new_doubt",
+    "category": "UI/State",
+    "question": "After removal, does the checkout UI display a notification/toast confirming removal, and does the coupon input box reappear as empty and editable?",
+    "answer": "it can state no coupon applied"
+  },
+  "Q7": {
+    "type": "new_doubt",
+    "category": "Negative/Error",
+    "question": "What is the expected behavior and error message if the remove coupon API call fails (e.g., network error or server 500)?",
+    "answer": "On HTTP 500, show a generic error message and keep the coupon applied (do not alter the order total)."
+  },
+  "Q8": {
+    "type": "new_doubt",
+    "category": "Business Rule",
+    "question": "If a single-use or limited-use coupon is removed before order placement, is the coupon reservation immediately released so the user can re-apply it?",
+    "answer": "When removed before checkout, release the single-use coupon so the user can re-apply it later."
+  },
+  "Q9": {
+    "type": "new_doubt",
+    "category": "Security",
+    "question": "Can the 'Remove' action be triggered concurrently with 'Place Order' or repeatedly in rapid succession (double-click)?",
+    "answer": "No should not happend"
+  }
+}

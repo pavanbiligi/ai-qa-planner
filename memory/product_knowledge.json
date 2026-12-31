@@ -1,0 +1,312 @@
+{
+  "product_rules": [
+    {
+      "feature": "apply_coupon",
+      "category": "Business Rule",
+      "question": "Can multiple coupons be applied to a single order (coupon stacking), or is there a limit of one coupon per order?",
+      "rule": "one coupon per order",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "apply_coupon",
+      "category": "Validation",
+      "question": "Are coupon codes case-sensitive, and should leading or trailing whitespaces be automatically trimmed?",
+      "rule": "its case senstive",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "apply_coupon",
+      "category": "Negative/Error",
+      "question": "What are the exact error messages for distinct failure states (e.g., code does not exist, expired code, minimum order value not met, usage limit reached)?",
+      "rule": "expired code",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "apply_coupon",
+      "category": "UI/State",
+      "question": "Can a user remove or replace an already applied coupon before finalizing the order?",
+      "rule": "yes",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "apply_coupon",
+      "category": "Business Rule",
+      "question": "Does the coupon discount apply to item subtotal only, or can it also apply to taxes and shipping fees?",
+      "rule": "item subtotal",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "apply_coupon",
+      "category": "UI/State",
+      "question": "What happens if the cart items or quantities change after a coupon has already been applied?",
+      "rule": "coupon code must remoe if they add on applied product",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "apply_coupon",
+      "category": "Validation",
+      "question": "What is the expected behavior if a user clicks 'Apply' with an empty coupon input field?",
+      "rule": "it will throw error please enter valid coupin code",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "apply_coupon",
+      "category": "Security",
+      "question": "Is rate limiting implemented on the 'Apply' action to prevent brute-force coupon enumeration?",
+      "rule": "no",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: user can remove or replace an already applied coupon before finalizing the order. Does this still apply here, or did it change?",
+      "rule": "Remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: coupon discount applies to item subtotal only. Does this still apply here, or did it change?",
+      "rule": "yes it applies to Subtotal",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: one coupon per order. Does this still apply here, or did it change?",
+      "rule": "remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: coupon code must remove if they add on applied product. Does this still apply here, or did it change?",
+      "rule": "yes remaisn same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Is there a confirmation prompt (modal/dialog) upon clicking 'Remove', or is the coupon removed immediately?",
+      "rule": "no not requried",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "After removal, does the checkout UI display a notification/toast confirming removal, and does the coupon input box reappear as empty and editable?",
+      "rule": "it can state no coupon applied",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Negative/Error",
+      "question": "What is the expected behavior and error message if the remove coupon API call fails (e.g., network error or server 500)?",
+      "rule": "server 500",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "If a single-use or limited-use coupon is removed before order placement, is the coupon reservation immediately released so the user can re-apply it?",
+      "rule": "No not requried to apply",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Security",
+      "question": "Can the 'Remove' action be triggered concurrently with 'Place Order' or repeatedly in rapid succession (double-click)?",
+      "rule": "No should not happend",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: user can remove or replace an already applied coupon before finalizing the order. Does this still apply here, or did it change?",
+      "rule": "Remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: coupon discount applies to item subtotal only. Does this still apply here, or did it change?",
+      "rule": "yes it applies to Subtotal",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: one coupon per order. Does this still apply here, or did it change?",
+      "rule": "remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: coupon code must remove if they add on applied product. Does this still apply here, or did it change?",
+      "rule": "yes remaisn same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Is there a confirmation prompt (modal/dialog) upon clicking 'Remove', or is the coupon removed immediately?",
+      "rule": "no not requried",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "After removal, does the checkout UI display a notification/toast confirming removal, and does the coupon input box reappear as empty and editable?",
+      "rule": "it can state no coupon applied",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Negative/Error",
+      "question": "What is the expected behavior and error message if the remove coupon API call fails (e.g., network error or server 500)?",
+      "rule": "server 500",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "If a single-use or limited-use coupon is removed before order placement, is the coupon reservation immediately released so the user can re-apply it?",
+      "rule": "No not requried to apply",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Security",
+      "question": "Can the 'Remove' action be triggered concurrently with 'Place Order' or repeatedly in rapid succession (double-click)?",
+      "rule": "No should not happend",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: user can remove or replace an already applied coupon before finalizing the order. Does this still apply here, or did it change?",
+      "rule": "Remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: coupon discount applies to item subtotal only. Does this still apply here, or did it change?",
+      "rule": "yes it applies to Subtotal",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: one coupon per order. Does this still apply here, or did it change?",
+      "rule": "remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: coupon code must remove if they add on applied product. Does this still apply here, or did it change?",
+      "rule": "yes remaisn same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Is there a confirmation prompt (modal/dialog) upon clicking 'Remove', or is the coupon removed immediately?",
+      "rule": "no not requried",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "After removal, does the checkout UI display a notification/toast confirming removal, and does the coupon input box reappear as empty and editable?",
+      "rule": "it can state no coupon applied",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Negative/Error",
+      "question": "What is the expected behavior and error message if the remove coupon API call fails (e.g., network error or server 500)?",
+      "rule": "server 500",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "If a single-use or limited-use coupon is removed before order placement, is the coupon reservation immediately released so the user can re-apply it?",
+      "rule": "No not requried to apply",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Security",
+      "question": "Can the 'Remove' action be triggered concurrently with 'Place Order' or repeatedly in rapid succession (double-click)?",
+      "rule": "No should not happend",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: user can remove or replace an already applied coupon before finalizing the order. Does this still apply here, or did it change?",
+      "rule": "Remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: coupon discount applies to item subtotal only. Does this still apply here, or did it change?",
+      "rule": "yes it applies to Subtotal",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "Previously confirmed: one coupon per order. Does this still apply here, or did it change?",
+      "rule": "remains Same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Previously confirmed: coupon code must remove if they add on applied product. Does this still apply here, or did it change?",
+      "rule": "yes remaisn same",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "Is there a confirmation prompt (modal/dialog) upon clicking 'Remove', or is the coupon removed immediately?",
+      "rule": "no not requried",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "UI/State",
+      "question": "After removal, does the checkout UI display a notification/toast confirming removal, and does the coupon input box reappear as empty and editable?",
+      "rule": "it can state no coupon applied",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Negative/Error",
+      "question": "What is the expected behavior and error message if the remove coupon API call fails (e.g., network error or server 500)?",
+      "rule": "On HTTP 500, show a generic error message and keep the coupon applied (do not alter the order total).",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Business Rule",
+      "question": "If a single-use or limited-use coupon is removed before order placement, is the coupon reservation immediately released so the user can re-apply it?",
+      "rule": "When removed before checkout, release the single-use coupon so the user can re-apply it later.",
+      "confirmed_on": "2026-12-31"
+    },
+    {
+      "feature": "remove_coupon",
+      "category": "Security",
+      "question": "Can the 'Remove' action be triggered concurrently with 'Place Order' or repeatedly in rapid succession (double-click)?",
+      "rule": "No should not happend",
+      "confirmed_on": "2026-12-31"
+    }
+  ]
+}

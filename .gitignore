@@ -1,0 +1,11 @@
+# Secrets — NEVER upload to GitHub!
+.env
+
+# Virtual environment & cache
+.venv/
+cache/
+__pycache__/
+
+# IntelliJ local settings
+.idea/
+*.iml

@@ -1,0 +1,51 @@
+﻿id,scenario_id,category,priority,traceability,title,preconditions,test_data,steps,expected_result
+TC-001,SC-01,Positive,High,REQ-1 / REQ-2 / REQ-3 / Q5,Apply a valid coupon code and verify discount applies to item subtotal and updates order total,User has items in the shopping cart and is on the Checkout page.,"Item Subtotal: $100.00, Shipping: $10.00, Tax: $5.00, Coupon Code: 'SAVE10' ($10.00 discount on item subtotal)","1. Navigate to the Checkout page with items in the cart.
+2. Locate the coupon code input field.
+3. Enter valid coupon code 'SAVE10'.
+4. Click the 'Apply' button.
+5. Observe the order summary price breakdown.","A $10.00 discount is deducted from the item subtotal. Subtotal reflects $90.00 (or shows -$10.00 discount line item), shipping ($10.00) and taxes ($5.00) remain unchanged, and the updated order total displays $105.00."
+TC-002,SC-02,Negative,High,REQ-4 / Q3,Enter an expired coupon code and verify error message 'expired code' is displayed,User is on the Checkout page with items in the cart.,Coupon Code: 'EXPIRED20' (configured as expired),"1. Navigate to the Checkout page.
+2. Enter expired coupon code 'EXPIRED20' into the coupon input field.
+3. Click the 'Apply' button.","The coupon is rejected, no discount is applied, the order total remains unchanged, and the error message 'expired code' is displayed."
+TC-003,SC-03,Negative,High,REQ-4 / Q7,Click Apply with an empty coupon input field and verify error 'please enter valid coupin code',User is on the Checkout page with items in the cart.,Coupon Code: '' (empty string),"1. Navigate to the Checkout page.
+2. Ensure the coupon input field is empty.
+3. Click the 'Apply' button.","No discount is applied to the order, and the error message 'please enter valid coupin code' is displayed."
+TC-004,SC-04,Negative,Medium,REQ-4 / Q2,Enter a valid coupon with altered letter casing and verify rejection due to case sensitivity,User is on the Checkout page with items in the cart. Active coupon 'DISCOUNT10' exists in uppercase only.,Coupon Code: 'discount10',"1. Navigate to the Checkout page.
+2. Enter 'discount10' with lowercase characters into the coupon input field.
+3. Click the 'Apply' button.","The coupon is rejected due to case sensitivity, an error message is displayed, and the order total remains unchanged."
+TC-005,SC-05,Negative,High,REQ-1 / Q1,Attempt to apply a second coupon code while one is already applied to verify limit of one coupon per order,User is on the Checkout page with items in cart and valid coupon 'SAVE10' already applied.,"Existing Coupon: 'SAVE10', Second Coupon Code: 'EXTRA5'","1. Verify coupon 'SAVE10' is currently applied to the order.
+2. Enter second coupon code 'EXTRA5' in the coupon input field.
+3. Click the 'Apply' button.",The system prevents stacking multiple coupons; only one coupon remains active per order and a validation message or prompt indicates coupon stacking is not permitted.
+TC-006,SC-06,Boundary,Medium,REQ-1 / Q2,Enter a valid coupon with leading or trailing whitespace to verify whether whitespace is rejected under case sensitivity,User is on the Checkout page with items in the cart. Valid coupon 'SAVE10' is active.,Coupon Code: ' SAVE10 ' (with leading and trailing spaces),"1. Navigate to the Checkout page.
+2. Enter ' SAVE10 ' with leading and trailing whitespaces into the coupon field.
+3. Click the 'Apply' button.","The system evaluates the exact string value; because the code is case and character sensitive without silent auto-trimming, the code is rejected with an error message and no discount is applied."
+TC-007,SC-07,State-Transition,High,REQ-4 / Q4,Remove an applied coupon before finalizing order and verify order total reverts to original subtotal,User is on the Checkout page with items in cart and coupon 'SAVE10' ($10 discount on $100 subtotal) currently applied.,Applied Coupon: 'SAVE10',"1. Locate the applied coupon 'SAVE10' in the order summary.
+2. Click the 'Remove' option associated with the applied coupon.
+3. Verify the updated order summary and total price.","The coupon 'SAVE10' is removed from the checkout view, the $10 discount line item disappears, and the order total reverts back to the original full price before discount."
+TC-008,SC-08,State-Transition,High,REQ-1 / Q4,Replace an already applied coupon with a different valid coupon and verify updated discount,User is on Checkout page with valid coupon 'SAVE10' ($10 discount) currently applied to a $100 subtotal.,New Coupon Code: 'SAVE20' ($20 discount on subtotal),"1. Navigate to the Checkout page with 'SAVE10' active.
+2. Enter 'SAVE20' into the coupon input field (or use coupon replace option).
+3. Click the 'Apply' button.","The initial coupon 'SAVE10' is replaced by 'SAVE20', the previous $10 discount is removed, and the new $20 discount is applied to the item subtotal, updating the order total accordingly."
+TC-009,SC-09,State-Transition,High,REQ-1 / Q6,Modify cart by adding to the applied product and verify the applied coupon code is automatically removed,"User has Product A (quantity 1) in cart, is on checkout, and has applied valid coupon 'PROMO1'.",Product A quantity update: from 1 to 2,"1. Confirm coupon 'PROMO1' is applied to Product A at checkout.
+2. Navigate back to cart or use checkout quantity controls to add quantity to Product A (set to 2).
+3. View the checkout order summary.","The applied coupon code 'PROMO1' is automatically removed from the order, the discount is cleared, and the updated subtotal reflects the new quantity of Product A at full price."
+TC-010,SC-10,Integration,Medium,REQ-2,Click Apply button repeatedly in rapid succession and verify idempotency with no duplicate discount applied,User is on the Checkout page with items in cart. Coupon code field contains valid code 'SAVE10'.,Coupon Code: 'SAVE10',"1. Enter valid coupon 'SAVE10' into the coupon field.
+2. Click the 'Apply' button 4 to 5 times in rapid succession.
+3. Check the order summary discounts.","The application handles requests idempotently; only one instance of 'SAVE10' is applied, exactly one discount deduction is made, and no UI or backend error occurs."
+TC-011,SC-11,Regression,High,REQ-3 / Q5,Verify taxes and shipping fees remain unaffected when coupon discount is applied to item subtotal,"User is on Checkout page. Cart contains items with Subtotal: $100.00, Shipping fee: $15.00, Tax: $8.00.",Coupon Code: 'SAVE20' ($20 discount on subtotal),"1. Review initial order breakdown before coupon: Subtotal $100.00, Shipping $15.00, Tax $8.00, Total $123.00.
+2. Enter valid coupon 'SAVE20' in the coupon input field.
+3. Click 'Apply'.
+4. Review the item subtotal, shipping fee, tax amount, and order total.","Item subtotal is discounted by $20.00 (discounted subtotal $80.00). Shipping fee remains exactly $15.00, Tax remains exactly $8.00, and the new total displays $103.00 ($80 + $15 + $8)."
+TC-012,SC-12,Regression,Medium,REQ-1,Complete checkout flow without entering a coupon code to ensure baseline order total calculation is unchanged,User has items in cart and navigates to the Checkout page.,"Subtotal: $50.00, Shipping: $5.00, Tax: $4.00, Coupon Code: (none)","1. Navigate through checkout without interacting with the coupon field.
+2. Confirm order breakdown: Subtotal $50.00, Shipping $5.00, Tax $4.00, Total $59.00.
+3. Provide valid shipping/billing details.
+4. Click 'Place Order'.",Order is placed successfully with the baseline total of $59.00; no discounts are applied and order confirmation reflects the exact unadjusted total.
+TC-013,SC-13,E2E,High,REQ-1 / REQ-3,"Apply a valid coupon at checkout, verify updated order total, and complete order placement successfully","User is authenticated, has items in cart, and is on Checkout page. Valid coupon 'DISCOUNT10' is active.","Subtotal: $100.00, Coupon Code: 'DISCOUNT10' (10% off subtotal), Payment: Valid test payment details","1. On the Checkout page, enter 'DISCOUNT10' into the coupon input field.
+2. Click 'Apply'.
+3. Verify the updated price showing -$10.00 discount on item subtotal.
+4. Enter shipping address and payment details.
+5. Click 'Place Order'.
+6. View the final Order Confirmation page.","Order is placed successfully. The Order Confirmation page and invoice display the applied coupon 'DISCOUNT10', the $10.00 discount, and the correct final charged total."
+TC-014,SC-14,Security,Medium,REQ-1,Enter script tags and SQL injection payloads into coupon input to verify input sanitization and safe rejection,User is on the Checkout page with items in the cart.,"Payload 1: '<script>alert(1)</script>', Payload 2: ""' OR '1'='1""","1. Enter '<script>alert(1)</script>' in the coupon input field and click 'Apply'.
+2. Verify the response.
+3. Enter ""' OR '1'='1"" in the coupon input field and click 'Apply'.
+4. Verify the response.","Payloads are safely sanitized and rejected; no script executes (no alert popup displays), no SQL/server error stack trace is exposed, and an error message is displayed."

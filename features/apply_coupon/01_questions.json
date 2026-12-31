@@ -1,0 +1,73 @@
+{
+  "feature_summary": "Allows users to input a coupon code on the checkout page and apply it to receive a discounted order total, showing an updated price if valid or an error message if invalid.",
+  "explicit_facts": [
+    "REQ-1: Users can input a coupon code on the checkout page.",
+    "REQ-2: An 'Apply' button triggers coupon validation.",
+    "REQ-3: A valid coupon updates the order total price with the discount applied.",
+    "REQ-4: An invalid coupon displays an error message."
+  ],
+  "suspected_dependencies": [
+    "Coupon/Promotion engine",
+    "Cart and Checkout service",
+    "Pricing/Tax calculation service",
+    "Authentication/User service"
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "new_doubt",
+      "category": "Business Rule",
+      "question": "Can multiple coupons be applied to a single order (coupon stacking), or is there a limit of one coupon per order?",
+      "why_it_matters": "Determines whether the UI needs to support multiple active coupon chips and how the pricing service calculates cumulative discounts."
+    },
+    {
+      "id": "Q2",
+      "type": "new_doubt",
+      "category": "Validation",
+      "question": "Are coupon codes case-sensitive, and should leading or trailing whitespaces be automatically trimmed?",
+      "why_it_matters": "Prevents false-negative validation failures due to accidental whitespace or casing differences entered by the user."
+    },
+    {
+      "id": "Q3",
+      "type": "new_doubt",
+      "category": "Negative/Error",
+      "question": "What are the exact error messages for distinct failure states (e.g., code does not exist, expired code, minimum order value not met, usage limit reached)?",
+      "why_it_matters": "Generic error messages lead to poor user experience, and automated tests require deterministic strings to validate error states."
+    },
+    {
+      "id": "Q4",
+      "type": "new_doubt",
+      "category": "UI/State",
+      "question": "Can a user remove or replace an already applied coupon before finalizing the order?",
+      "why_it_matters": "Affects UI components (e.g., showing a 'Remove' button) and requires testing the recalculation of the original cart total."
+    },
+    {
+      "id": "Q5",
+      "type": "new_doubt",
+      "category": "Business Rule",
+      "question": "Does the coupon discount apply to item subtotal only, or can it also apply to taxes and shipping fees?",
+      "why_it_matters": "Essential for verifying financial calculation logic and ensuring tax compliance."
+    },
+    {
+      "id": "Q6",
+      "type": "new_doubt",
+      "category": "UI/State",
+      "question": "What happens if the cart items or quantities change after a coupon has already been applied?",
+      "why_it_matters": "The coupon might become invalid if criteria such as item requirements or minimum cart totals are no longer satisfied."
+    },
+    {
+      "id": "Q7",
+      "type": "new_doubt",
+      "category": "Validation",
+      "question": "What is the expected behavior if a user clicks 'Apply' with an empty coupon input field?",
+      "why_it_matters": "Determines whether client-side validation triggers an inline warning or if an API call is made."
+    },
+    {
+      "id": "Q8",
+      "type": "new_doubt",
+      "category": "Security",
+      "question": "Is rate limiting implemented on the 'Apply' action to prevent brute-force coupon enumeration?",
+      "why_it_matters": "Without rate limits or CAPTCHA, automated bots can guess valid promotional codes."
+    }
+  ]
+}

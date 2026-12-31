@@ -1,0 +1,141 @@
+{
+  "selected_categories": [
+    {
+      "category": "Positive",
+      "reason": "Validates the primary functional path where a valid coupon successfully reduces item subtotal and updates order total."
+    },
+    {
+      "category": "Negative",
+      "reason": "Validates handling of invalid inputs including empty submissions, expired codes, case mismatch, and stacking restrictions."
+    },
+    {
+      "category": "Boundary",
+      "reason": "Tests whitespace sensitivity, exact code matching, and discount bounds relative to item subtotal."
+    },
+    {
+      "category": "State-Transition",
+      "reason": "Validates dynamic cart lifecycle states: adding, removing, replacing coupons, and automatic removal when cart products change."
+    },
+    {
+      "category": "Integration",
+      "reason": "Verifies checkout UI and pricing/coupon engine communication, including rapid repeated clicks on the Apply action."
+    },
+    {
+      "category": "E2E",
+      "reason": "Verifies the end-to-end purchasing journey from entering a coupon to order completion with discounted totals."
+    },
+    {
+      "category": "Regression",
+      "reason": "Ensures baseline checkout flows without coupons work properly, and taxes/shipping fees remain unaffected by subtotal discounts."
+    },
+    {
+      "category": "Security",
+      "reason": "Checks coupon input field resilience against injection attacks (XSS, SQLi)."
+    }
+  ],
+  "unresolved_notes": [
+    "Q2 asked if leading/trailing whitespace is trimmed, but the answer only confirmed case sensitivity ('its case senstive'); whitespace trimming behavior remains unconfirmed.",
+    "Q3 asked for error messages for non-existent codes, minimum order value, and usage limits, but only 'expired code' was confirmed; other error strings remain undefined.",
+    "Q6 states coupon must be removed if users 'add on applied product'; behavior when removing products, reducing quantity, or changing unrelated items is not explicitly specified."
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "category": "Positive",
+      "priority": "High",
+      "traceability": "REQ-1 / REQ-2 / REQ-3 / Q5",
+      "title": "Apply a valid coupon code and verify discount applies to item subtotal and updates order total"
+    },
+    {
+      "id": "SC-02",
+      "category": "Negative",
+      "priority": "High",
+      "traceability": "REQ-4 / Q3",
+      "title": "Enter an expired coupon code and verify error message 'expired code' is displayed"
+    },
+    {
+      "id": "SC-03",
+      "category": "Negative",
+      "priority": "High",
+      "traceability": "REQ-4 / Q7",
+      "title": "Click Apply with an empty coupon input field and verify error 'please enter valid coupin code'"
+    },
+    {
+      "id": "SC-04",
+      "category": "Negative",
+      "priority": "Medium",
+      "traceability": "REQ-4 / Q2",
+      "title": "Enter a valid coupon with altered letter casing and verify rejection due to case sensitivity"
+    },
+    {
+      "id": "SC-05",
+      "category": "Negative",
+      "priority": "High",
+      "traceability": "REQ-1 / Q1",
+      "title": "Attempt to apply a second coupon code while one is already applied to verify limit of one coupon per order"
+    },
+    {
+      "id": "SC-06",
+      "category": "Boundary",
+      "priority": "Medium",
+      "traceability": "REQ-1 / Q2",
+      "title": "Enter a valid coupon with leading or trailing whitespace to verify whether whitespace is rejected under case sensitivity"
+    },
+    {
+      "id": "SC-07",
+      "category": "State-Transition",
+      "priority": "High",
+      "traceability": "REQ-4 / Q4",
+      "title": "Remove an applied coupon before finalizing order and verify order total reverts to original subtotal"
+    },
+    {
+      "id": "SC-08",
+      "category": "State-Transition",
+      "priority": "High",
+      "traceability": "REQ-1 / Q4",
+      "title": "Replace an already applied coupon with a different valid coupon and verify updated discount"
+    },
+    {
+      "id": "SC-09",
+      "category": "State-Transition",
+      "priority": "High",
+      "traceability": "REQ-1 / Q6",
+      "title": "Modify cart by adding to the applied product and verify the applied coupon code is automatically removed"
+    },
+    {
+      "id": "SC-10",
+      "category": "Integration",
+      "priority": "Medium",
+      "traceability": "REQ-2",
+      "title": "Click Apply button repeatedly in rapid succession and verify idempotency with no duplicate discount applied"
+    },
+    {
+      "id": "SC-11",
+      "category": "Regression",
+      "priority": "High",
+      "traceability": "REQ-3 / Q5",
+      "title": "Verify taxes and shipping fees remain unaffected when coupon discount is applied to item subtotal"
+    },
+    {
+      "id": "SC-12",
+      "category": "Regression",
+      "priority": "Medium",
+      "traceability": "REQ-1",
+      "title": "Complete checkout flow without entering a coupon code to ensure baseline order total calculation is unchanged"
+    },
+    {
+      "id": "SC-13",
+      "category": "E2E",
+      "priority": "High",
+      "traceability": "REQ-1 / REQ-3",
+      "title": "Apply a valid coupon at checkout, verify updated order total, and complete order placement successfully"
+    },
+    {
+      "id": "SC-14",
+      "category": "Security",
+      "priority": "Medium",
+      "traceability": "REQ-1",
+      "title": "Enter script tags and SQL injection payloads into coupon input to verify input sanitization and safe rejection"
+    }
+  ]
+}

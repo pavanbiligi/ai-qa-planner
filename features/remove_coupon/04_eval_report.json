@@ -1,0 +1,11 @@
+{
+  "total_scenarios": 10,
+  "covered_scenarios": 10,
+  "missing_scenarios": [],
+  "total_test_cases": 10,
+  "missing_categories": [],
+  "incomplete_cases": [],
+  "vague_expected_results": [],
+  "duplicate_titles": [],
+  "score": 100
+}

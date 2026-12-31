@@ -1,0 +1,124 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "scenario_id": "SC-01",
+      "category": "Positive",
+      "priority": "High",
+      "traceability": "REQ-1 / REQ-2 / Q5",
+      "title": "Verify clicking 'Remove' immediately removes the applied coupon without a confirmation prompt",
+      "preconditions": "User is on the Checkout page with an active cart containing at least one item and coupon code 'SAVE10' successfully applied.",
+      "test_data": "Cart items: 1x Item A ($50.00); Coupon: 'SAVE10' (10% off subtotal)",
+      "steps": "1. Navigate to the Checkout page where 'SAVE10' is displayed as applied.\n2. Locate the 'Remove' button next to the applied coupon.\n3. Click the 'Remove' button.",
+      "expected_result": "The coupon is removed immediately without displaying any confirmation modal or alert dialog. The coupon entry row disappears from the order summary."
+    },
+    {
+      "id": "TC-002",
+      "scenario_id": "SC-02",
+      "category": "Positive",
+      "priority": "High",
+      "traceability": "REQ-3 / Q2",
+      "title": "Verify order subtotal and total return to original price immediately upon coupon removal",
+      "preconditions": "User has items in cart with subtotal $100.00, shipping $10.00, and coupon 'SAVE20' ($20 off subtotal) applied, resulting in subtotal discount -$20.00 and order total $90.00.",
+      "test_data": "Subtotal: $100.00, Shipping: $10.00, Coupon: 'SAVE20' ($20.00 discount)",
+      "steps": "1. View the Checkout order summary showing Discount: -$20.00 and Order Total: $90.00.\n2. Click the 'Remove' button next to 'SAVE20'.\n3. Observe the order breakdown section.",
+      "expected_result": "The discount line item of -$20.00 is removed. Subtotal remains $100.00, and the final order total updates back to the original price of $110.00 ($100.00 subtotal + $10.00 shipping)."
+    },
+    {
+      "id": "TC-003",
+      "scenario_id": "SC-03",
+      "category": "State-Transition",
+      "priority": "Medium",
+      "traceability": "Q6",
+      "title": "Verify checkout displays 'no coupon applied' and the coupon input field resets to empty and editable after removal",
+      "preconditions": "User is on Checkout page with coupon 'DISCOUNT15' applied.",
+      "test_data": "Coupon: 'DISCOUNT15'",
+      "steps": "1. Verify the applied coupon status shows 'DISCOUNT15' with 'Remove' button.\n2. Click 'Remove'.\n3. Inspect the coupon section in the checkout UI.",
+      "expected_result": "The UI displays the text 'no coupon applied'. The coupon input text box is visible, empty, and enabled for new input, with an active 'Apply' button."
+    },
+    {
+      "id": "TC-004",
+      "scenario_id": "SC-04",
+      "category": "State-Transition",
+      "priority": "Medium",
+      "traceability": "Q1 / Q3",
+      "title": "Verify user can replace an existing coupon by applying a new valid coupon code before checkout",
+      "preconditions": "User is on Checkout page with 'COUPON10' (10% off) already applied. Limit of one coupon per order is enforced.",
+      "test_data": "Initial coupon: 'COUPON10', Replacement coupon: 'COUPON20' (20% off), Subtotal: $100.00",
+      "steps": "1. Remove 'COUPON10' by clicking 'Remove' or enter 'COUPON20' into the coupon input field.\n2. Apply the new coupon code 'COUPON20'.\n3. Verify the applied coupons in the order summary.",
+      "expected_result": "Only 'COUPON20' is applied with a $20.00 discount. 'COUPON10' is no longer applied, maintaining the strict rule of one coupon per order."
+    },
+    {
+      "id": "TC-005",
+      "scenario_id": "SC-05",
+      "category": "State-Transition",
+      "priority": "High",
+      "traceability": "Q8",
+      "title": "Verify removing a single-use coupon releases its reservation so it can be re-applied to the order",
+      "preconditions": "User has an account with an active single-use coupon 'SINGLE10'.",
+      "test_data": "Coupon code: 'SINGLE10' (Single-use coupon)",
+      "steps": "1. Apply 'SINGLE10' on the Checkout page and verify discount applies.\n2. Click 'Remove' next to 'SINGLE10'.\n3. Re-enter 'SINGLE10' into the coupon input field.\n4. Click 'Apply'.",
+      "expected_result": "The single-use coupon reservation is released upon removal, allowing 'SINGLE10' to be re-applied successfully with its discount reflected in the subtotal."
+    },
+    {
+      "id": "TC-006",
+      "scenario_id": "SC-06",
+      "category": "Integration",
+      "priority": "Medium",
+      "traceability": "Q4",
+      "title": "Verify the applied coupon is automatically removed when adding an applicable product to the cart",
+      "preconditions": "User has applied coupon 'PROMO5' to Cart containing Item A.",
+      "test_data": "Item A ($30.00), Item B ($20.00, applicable product), Coupon: 'PROMO5'",
+      "steps": "1. Confirm 'PROMO5' is applied on the checkout/cart summary.\n2. Navigate to product catalog and add applicable Product B to cart.\n3. Return to Checkout.",
+      "expected_result": "'PROMO5' is automatically removed from the order. Checkout UI states 'no coupon applied', and total reflects the un-discounted sum of Item A and Item B."
+    },
+    {
+      "id": "TC-007",
+      "scenario_id": "SC-07",
+      "category": "Negative",
+      "priority": "High",
+      "traceability": "Q7",
+      "title": "Verify that on HTTP 500 remove coupon failure, a generic error message is displayed and the coupon discount remains applied",
+      "preconditions": "User has coupon 'DISCOUNT10' applied on Checkout. Network proxy configured to intercept the remove coupon API endpoint and return HTTP 500 Internal Server Error.",
+      "test_data": "Coupon: 'DISCOUNT10', API Response: 500 Internal Server Error",
+      "steps": "1. Click 'Remove' next to 'DISCOUNT10'.\n2. Observe checkout UI and order summary totals.",
+      "expected_result": "A generic error message is displayed to the user. 'DISCOUNT10' remains applied in the UI, and the order subtotal and total discount remain unaltered."
+    },
+    {
+      "id": "TC-008",
+      "scenario_id": "SC-08",
+      "category": "Security",
+      "priority": "High",
+      "traceability": "Q9",
+      "title": "Verify repeated rapid clicks on 'Remove' are prevented/debounced to avoid concurrent duplicate requests",
+      "preconditions": "User is on Checkout with coupon 'SAVE15' applied. Network inspection tool open to monitor outgoing requests.",
+      "test_data": "Coupon: 'SAVE15'",
+      "steps": "1. Rapidly click the 'Remove' button multiple times in succession (double/triple-click).\n2. Inspect outgoing network requests in the developer tools.",
+      "expected_result": "The 'Remove' button is disabled on the first click or debounced. Only one single HTTP request to remove the coupon is sent, preventing duplicate concurrent calls."
+    },
+    {
+      "id": "TC-009",
+      "scenario_id": "SC-09",
+      "category": "Security",
+      "priority": "High",
+      "traceability": "Q9",
+      "title": "Verify triggering 'Remove' concurrently with 'Place Order' is blocked to prevent race conditions in order total",
+      "preconditions": "User is on final checkout step with coupon 'OFFER20' applied, ready to place order.",
+      "test_data": "Coupon: 'OFFER20'",
+      "steps": "1. Click the 'Place Order' button.\n2. Immediately attempt to click the 'Remove' coupon button while order processing is initiated.",
+      "expected_result": "'Place Order' initiation disables all conflicting actions including 'Remove'. The 'Remove' button is not clickable, blocking race conditions and ensuring the order settles at the confirmed amount."
+    },
+    {
+      "id": "TC-010",
+      "scenario_id": "SC-10",
+      "category": "E2E",
+      "priority": "High",
+      "traceability": "REQ-2 / REQ-3",
+      "title": "Verify end-to-end checkout completes successfully at the original subtotal after applying and removing a coupon",
+      "preconditions": "User is logged in, items added to cart (subtotal: $100.00, shipping: $5.00, tax: $0.00).",
+      "test_data": "Coupon: 'TEST10' ($10 off subtotal); Payment details: Valid credit card",
+      "steps": "1. Proceed to Checkout.\n2. Apply coupon 'TEST10' and verify subtotal discount reflects -$10.00 (Total: $95.00).\n3. Click 'Remove' next to 'TEST10'.\n4. Verify total updates back to $105.00 and coupon input is empty.\n5. Fill in required shipping and payment details.\n6. Click 'Place Order'.\n7. Verify Order Confirmation page and invoice.",
+      "expected_result": "Order is placed successfully. Order Confirmation displays final charged total as $105.00 ($100.00 subtotal + $5.00 shipping) with no coupon discount applied."
+    }
+  ]
+}

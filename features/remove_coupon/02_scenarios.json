@@ -1,0 +1,103 @@
+{
+  "selected_categories": [
+    {
+      "category": "Positive",
+      "reason": "Validates the primary functional requirement of removing an applied coupon and restoring the original order total without confirmation modals."
+    },
+    {
+      "category": "Negative",
+      "reason": "Tests system resilience and UI integrity when the coupon removal API fails (HTTP 500)."
+    },
+    {
+      "category": "State-Transition",
+      "reason": "Validates checkout UI and coupon state changes (e.g., applied to removed, field re-enabled, release of single-use coupon reservations, cart modifications)."
+    },
+    {
+      "category": "Integration",
+      "reason": "Verifies coordination between checkout pricing, subtotal recalculation, and coupon service state."
+    },
+    {
+      "category": "Security",
+      "reason": "Ensures idempotency, debouncing against double clicks, and prevention of race conditions between removing a coupon and placing an order."
+    },
+    {
+      "category": "E2E",
+      "reason": "Covers complete user journey from applying a coupon, removing it, and completing checkout at the original price."
+    }
+  ],
+  "unresolved_notes": [
+    "Exact copy for the generic error message on HTTP 500 failure is unspecified beyond 'show a generic error message'."
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "category": "Positive",
+      "priority": "High",
+      "traceability": "REQ-1 / REQ-2 / Q5",
+      "title": "Verify clicking 'Remove' immediately removes the applied coupon without a confirmation prompt"
+    },
+    {
+      "id": "SC-02",
+      "category": "Positive",
+      "priority": "High",
+      "traceability": "REQ-3 / Q2",
+      "title": "Verify order subtotal and total return to the original price immediately upon coupon removal"
+    },
+    {
+      "id": "SC-03",
+      "category": "State-Transition",
+      "priority": "Medium",
+      "traceability": "Q6",
+      "title": "Verify checkout displays 'no coupon applied' and the coupon input field resets to empty and editable after removal"
+    },
+    {
+      "id": "SC-04",
+      "category": "State-Transition",
+      "priority": "Medium",
+      "traceability": "Q1 / Q3",
+      "title": "Verify user can replace an existing coupon by applying a new valid coupon code before checkout"
+    },
+    {
+      "id": "SC-05",
+      "category": "State-Transition",
+      "priority": "High",
+      "traceability": "Q8",
+      "title": "Verify removing a single-use coupon releases its reservation so it can be re-applied to the order"
+    },
+    {
+      "id": "SC-06",
+      "category": "Integration",
+      "priority": "Medium",
+      "traceability": "Q4",
+      "title": "Verify the applied coupon is automatically removed when adding an applicable product to the cart"
+    },
+    {
+      "id": "SC-07",
+      "category": "Negative",
+      "priority": "High",
+      "traceability": "Q7",
+      "title": "Verify that on HTTP 500 remove coupon failure, a generic error message is displayed and the coupon discount remains applied"
+    },
+    {
+      "id": "SC-08",
+      "category": "Security",
+      "priority": "High",
+      "traceability": "Q9",
+      "title": "Verify repeated rapid clicks on 'Remove' are prevented/debounced to avoid concurrent duplicate requests"
+    },
+    {
+      "id": "SC-09",
+      "category": "Security",
+      "priority": "High",
+      "traceability": "Q9",
+      "title": "Verify triggering 'Remove' concurrently with 'Place Order' is blocked to prevent race conditions in order total"
+    },
+    {
+      "id": "SC-10",
+      "category": "E2E",
+      "priority": "High",
+      "traceability": "REQ-2 / REQ-3",
+      "title": "Verify end-to-end checkout completes successfully at the original subtotal after applying and removing a coupon"
+    }
+  ]
+}
